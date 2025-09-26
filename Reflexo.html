@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Jogo de Reflexo DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background-color: gray;
+      transition: background-color 0.5s;
+    }
+    #scoreboard {
+      font-size: 24px;
+      margin-bottom: 20px;
+    }
+    button {
+      padding: 15px 30px;
+      font-size: 18px;
+      margin: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div id="scoreboard">Placar: Jogador 1: 0 | Jogador 2: 0</div>
+  <button id="player1">Jogador 1</button>
+  <button id="player2">Jogador 2</button>
+
+  <script>
+    let scorePlayer1 = 0;
+    let scorePlayer2 = 0;
+    let gameActive = false;
+
+    const scoreboard = document.getElementById("scoreboard");
+    const player1Btn = document.getElementById("player1");
+    const player2Btn = document.getElementById("player2");
+
+    function updateScoreboard() {
+      scoreboard.textContent = `Placar: Jogador 1: ${scorePlayer1} | Jogador 2: ${scorePlayer2}`;
+    }
+
+    function startGame() {
+      gameActive = true;
+      document.body.style.backgroundColor = "gray";
+
+      // Tempo aleatório antes de mudar para verde
+      const randomTime = Math.random() * 2000 + 1000; // entre 1 e 3 segundos
+      setTimeout(() => {
+        if (!gameActive) return;
+        document.body.style.backgroundColor = "green";
+      }, randomTime);
+    }
+
+    function resetGame() {
+      document.body.style.backgroundColor = "gray";
+      gameActive = false;
+    }
+
+    player1Btn.addEventListener("click", () => {
+      if (!gameActive) return;
+      if (document.body.style.backgroundColor !== "green") {
+        // Clicou antes da tela ficar verde
+        scorePlayer1--;
+        updateScoreboard();
+      } else {
+        // Clicou corretamente
+        scorePlayer1++;
+        updateScoreboard();
+        resetGame();
+      }
+      startGame(); // Reinicia o jogo
+    });
+
+    player2Btn.addEventListener("click", () => {
+      if (!gameActive) return;
+      if (document.body.style.backgroundColor !== "green") {
+        // Clicou antes da tela ficar verde
+        scorePlayer2--;
+        updateScoreboard();
+      } else {
+        // Clicou corretamente
+        scorePlayer2++;
+        updateScoreboard();
+        resetGame();
+      }
+      startGame(); // Reinicia o jogo
+    });
+
+    // Iniciar o jogo
+    startGame();
+  </script>
+</body>
+</html>
